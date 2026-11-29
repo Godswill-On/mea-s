@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Mea’s Aura</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="admin">
+  <p class="adm-wait" id="wait">Checking your session…</p>
+  <div id="app" hidden>
+    <div class="adm-bar"><div class="wrap adm-bar-row">
+      <h1>Admin</h1>
+      <div class="btn-row"><a class="btn ghost sm" href="/" target="_blank" rel="noopener">View store</a><button class="btn ghost sm" type="button" id="out">Sign out</button></div>
+    </div></div>
+    <div class="wrap adm-main">
+      <div class="col">
+        <form class="panel" id="tee-form" novalidate>
+          <h2 id="form-title">Add a tee</h2>
+          <div class="field">
+            <label for="f-photo">Photo</label>
+            <input id="f-photo" class="in" type="file" accept="image/*">
+            <div class="pv" id="pv"></div>
+            <div class="btn-row"><button type="button" class="mini" id="rm-photo" hidden>Remove photo</button></div>
+            <p class="hint">Photos are resized for you. Square or portrait photos look best.</p>
+          </div>
+          <div class="field"><span class="lbl">Who is it for</span>
+            <div class="seg" id="g-seg" role="radiogroup" aria-label="Who is it for">
+              <button type="button" role="radio" data-g="male">Male</button><button type="button" role="radio" data-g="female">Female</button><button type="button" role="radio" data-g="unisex">Both</button>
+            </div></div>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" class="in" maxlength="60" autocomplete="off" placeholder="e.g. Sand Dune Tee"></div>
+          <div class="field"><label for="f-price">Price</label><div class="in-wrap"><span id="cur">₦</span><input id="f-price" type="number" min="0" step="any" inputmode="decimal" placeholder="15000"></div></div>
+          <div class="field"><span class="lbl">Sizes available</span><div class="sizes" id="sizes" role="group" aria-label="Sizes"></div></div>
+          <div class="field"><label for="f-note">Short note</label><input id="f-note" class="in" maxlength="90" autocomplete="off" placeholder="Optional, e.g. Relaxed fit"></div>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <div class="btn-row"><button class="btn" type="submit" id="save">Add tee</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel</button></div>
+        </form>
+
+        <form class="panel" id="cfg-form">
+          <h2>Store settings</h2>
+          <div class="field"><label for="s-cur">Currency symbol</label><input id="s-cur" class="in" maxlength="4"></div>
+          <div class="field"><label for="s-wa">WhatsApp number for orders</label><input id="s-wa" class="in" type="tel" inputmode="numeric" placeholder="2348012345678">
+            <p class="hint">Country code first, digits only (Nigeria: 234, then the number without the leading 0). Leave it empty to hide the order button.</p></div>
+          <p class="msg" id="cfg-msg" role="status" aria-live="polite"></p>
+          <div class="btn-row"><button class="btn" type="submit">Save settings</button></div>
+        </form>
+      </div>
+      <div class="col">
+        <section class="panel">
+          <h2>Your tees</h2>
+          <p class="hint">Changes go live as soon as you save. Tees marked Sample are placeholders. Edit or delete them.</p>
+          <div class="seg" id="filter" role="tablist" aria-label="Filter tees">
+            <button type="button" role="tab" data-f="all">All</button><button type="button" role="tab" data-f="male">Male</button><button type="button" role="tab" data-f="female">Female</button>
+          </div>
+          <div class="rows" id="rows"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="adm-wait">The admin needs JavaScript.</p></noscript>
+  <script src="/js/vendor/supabase.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/admin/assets/editor.js"></script>
+</body>
+</html>

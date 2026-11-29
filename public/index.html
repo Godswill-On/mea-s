@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6EFE2">
+  <meta name="description" content="Mea’s Aura. Everyday fashion for men and women, in sand, tan and ivory.">
+  <title>Mea’s Aura</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/lenis.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+</head>
+<body>
+<div class="loader" role="status" aria-label="Loading Mea’s Aura">
+  <div class="ld-inner">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path class="draw" pathLength="1" d="M78 22L48 34L20 70L44 88L58 72V182H142V72L156 88L180 70L152 34L122 22Q100 44 78 22Z"/></svg>
+    <div class="ld-word">Mea’s Aura</div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+<div class="tx" aria-hidden="true"><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><p class="tx-label"></p></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a href="/" data-shift="Mea’s Aura" class="brand" aria-label="Mea’s Aura home"><span class="brand-mark"></span><span>Mea’s Aura</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/male" data-shift="Male tees" data-hover-decode>Male</a>
+      <a href="/female" data-shift="Female tees" data-hover-decode>Female</a>
+      <a href="/#arrivals" data-shift="Mea’s Aura" data-hover-decode>New arrivals</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="rackwrap" aria-hidden="true">
+      <div class="line"></div>
+      <div class="rack" id="rack"></div>
+    </div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow" data-scramble>Mea’s Aura · Fashion for every day</p>
+      <div class="hero-title-wrap"><h1 class="hero-title split" id="hero-title">Wear your aura.</h1></div>
+      <p class="lede">Elevated basics for people who dress with intention. Clean cuts, soft fabric and a palette of sand, tan and ivory that works with everything you already own.</p>
+      <div class="cta">
+        <a class="btn magnet" href="/#collections" data-shift="Mea’s Aura">Shop the collections</a>
+        <a class="btn ghost magnet" href="/#arrivals" data-shift="Mea’s Aura">See new arrivals</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true"><div class="scroller"></div></div>
+
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow" data-scramble>Collections</p>
+        <h2>Find your fit</h2>
+        <p>Choose a collection to see every tee in stock, with sizes and prices.</p>
+      </div>
+      <div class="circles" id="circles">
+        <a class="circle" href="/male" data-shift="Male tees" data-gender="male">
+          <span class="circle-img"><img src="/images/male.jpg" alt="" style="object-position:50% 22%"></span>
+          <span class="circle-label">Male tees<small data-count></small></span>
+          <span class="circle-badge" aria-hidden="true"><span class="badge-arrow">↗</span></span>
+        </a>
+        <a class="circle" href="/female" data-shift="Female tees" data-gender="female">
+          <span class="circle-img"><img src="/images/female.jpg" alt="" style="object-position:50% 26%"></span>
+          <span class="circle-label">Female tees<small data-count></small></span>
+          <span class="circle-badge" aria-hidden="true"><span class="badge-arrow">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section arrivals" id="arrivals">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-scramble>Just landed</p><h2>New arrivals</h2></div>
+        <p>The latest pieces to hit the rack. Scroll sideways for more.</p>
+      </div>
+      <div class="strip" id="strip"><p class="status">Loading the latest tees…</p></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Mea’s Aura</span><span>Wear your aura.</span></div></footer>
+<noscript><p class="wrap status">Mea’s Aura needs JavaScript to show the shop.</p></noscript>
+<script src="/js/vendor/gsap.min.js"></script>
+<script src="/js/vendor/ScrollTrigger.min.js"></script>
+<script src="/js/vendor/SplitText.min.js"></script>
+<script src="/js/vendor/lenis.min.js"></script>
+<script src="/js/vendor/supabase.js"></script>
+<script src="/js/data.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

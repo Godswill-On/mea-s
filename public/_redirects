@@ -1,0 +1,8 @@
+# Admin sign-in page (nothing on the public site links to it)
+/admin             /admin/login.html   200
+/admin/            /admin/login.html   200
+/admin/editor      /admin/editor.html  200
+
+# Clean collection addresses (the page reads which one from the address)
+/male              /collection.html    200
+/female            /collection.html    200

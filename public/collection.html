@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6EFE2">
+  <title>Collection · Mea’s Aura</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/lenis.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+</head>
+<body>
+<div class="loader" role="status" aria-label="Loading Mea’s Aura">
+  <div class="ld-inner">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path class="draw" pathLength="1" d="M78 22L48 34L20 70L44 88L58 72V182H142V72L156 88L180 70L152 34L122 22Q100 44 78 22Z"/></svg>
+    <div class="ld-word">Mea’s Aura</div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+<div class="tx" aria-hidden="true"><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><p class="tx-label"></p></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a href="/" data-shift="Mea’s Aura" class="brand" aria-label="Mea’s Aura home"><span class="brand-mark"></span><span>Mea’s Aura</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/male" data-shift="Male tees" data-hover-decode>Male</a>
+      <a href="/female" data-shift="Female tees" data-hover-decode>Female</a>
+      <a href="/#arrivals" data-shift="Mea’s Aura" data-hover-decode>New arrivals</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="collection">
+    <div class="wrap">
+      <a href="/" data-shift="Mea’s Aura" class="back">← All collections</a>
+      <div class="coll-head">
+        <span class="coll-thumb"><img id="coll-img" src="/images/male.jpg" alt=""></span>
+        <div>
+          <p class="eyebrow" data-scramble>Collection</p>
+          <h1 class="coll-title split" id="coll-title">Tees</h1>
+          <p class="coll-count" id="coll-count">Loading…</p>
+        </div>
+      </div>
+      <div id="coll-body"></div>
+      <p class="other" id="coll-other" hidden>Looking for something else? <a id="coll-other-a" href="/" data-shift="">See more</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Mea’s Aura</span><span>Wear your aura.</span></div></footer>
+<noscript><p class="wrap status">Mea’s Aura needs JavaScript to show the shop.</p></noscript>
+<script src="/js/vendor/gsap.min.js"></script>
+<script src="/js/vendor/ScrollTrigger.min.js"></script>
+<script src="/js/vendor/SplitText.min.js"></script>
+<script src="/js/vendor/lenis.min.js"></script>
+<script src="/js/vendor/supabase.js"></script>
+<script src="/js/data.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/collection.js"></script>
+</body>
+</html>

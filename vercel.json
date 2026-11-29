@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/login.html" },
+    { "source": "/admin/editor", "destination": "/admin/editor.html" },
+    { "source": "/male", "destination": "/collection.html" },
+    { "source": "/female", "destination": "/collection.html" }
+  ]
+}
