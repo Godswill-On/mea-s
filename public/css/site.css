@@ -644,10 +644,11 @@ button.sz:hover {
 .hero, .section, .marquee, .foot, .top { position: relative; z-index: 1; }
 .eyebrow[data-scramble], .nav a { font-variant-numeric: tabular-nums; }
 
-/* ---------- hero tee (replaces the floating drawing) ---------- */
-.travel { position: absolute; z-index: 0; right: 6vw; bottom: clamp(24px, 5vw, 70px); width: min(32vw, 440px); pointer-events: none; perspective: 1000px; }
-.travel-in { transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 34px 36px rgba(74,58,44,.28)); }
+/* ---------- the travelling tee (your photo, recoloured by a mask) ---------- */
+.travel { position: fixed; z-index: 0; right: 6vw; top: 22vh; width: min(32vw, 440px); pointer-events: none; perspective: 1000px; }
+.travel-in { position: relative; isolation: isolate; will-change: transform; filter: drop-shadow(0 34px 36px rgba(74,58,44,.28)); }
 .travel img { display: block; width: 100%; height: auto; }
+.travel-dye { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask: url(/images/tee-mockup.webp) center / 100% 100% no-repeat; mask: url(/images/tee-mockup.webp) center / 100% 100% no-repeat; }
 @media (max-width: 899px) { .travel { display: none; } }
 
 /* ---------- responsive header ---------- */
