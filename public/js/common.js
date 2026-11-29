@@ -52,6 +52,11 @@ const MA = (function () {
     else window.scrollTo(0, 0);
   }
 
+  function lockScroll(on) {
+    html.classList.toggle('no-scroll', !!on);
+    if (lenis) (on ? lenis.stop() : lenis.start());
+  }
+
   /* ---------- tee art ---------- */
   function lum(hex) { const n = parseInt(hex.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function teeArt(fill, hang, cls) {
@@ -86,22 +91,25 @@ const MA = (function () {
       note.appendChild(document.createTextNode(tee.note));
       card.appendChild(note);
     }
-    const orderable = !tee.soldOut && !!String(settings.whatsapp || '').replace(/\D/g, '');
     const sizes = el('div', { class: 'sizes', role: 'group', 'aria-label': 'Sizes for ' + tee.name });
-    const btn = orderable ? el('a', { class: 'btn sm', target: '_blank', rel: 'noopener noreferrer', text: 'Order on WhatsApp' }) : null;
-    const sync = () => { if (btn) btn.href = MAD.waLink(tee, size, settings); };
     tee.sizes.forEach((s) => {
-      if (!orderable) return sizes.appendChild(el('span', { class: 'sz', text: s }));
+      if (tee.soldOut) return sizes.appendChild(el('span', { class: 'sz', text: s }));
       const b = el('button', { type: 'button', class: 'sz', 'aria-pressed': String(s === size), text: s });
       b.addEventListener('click', () => {
         size = s;
         sizes.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        sync();
       });
       sizes.appendChild(b);
     });
     card.appendChild(sizes);
-    if (btn) { sync(); card.appendChild(btn); }
+    const add = el('button', { type: 'button', class: 'btn sm add', text: tee.soldOut ? 'Sold out' : 'Add to cart' });
+    if (tee.soldOut || !size) add.disabled = true;
+    else add.addEventListener('click', () => {
+      MA.cart.add(tee, size, settings);
+      add.textContent = 'Added ✓'; add.classList.add('done');
+      clearTimeout(add._t); add._t = setTimeout(() => { add.textContent = 'Add to cart'; add.classList.remove('done'); }, 1400);
+    });
+    card.appendChild(add);
     return card;
   }
 
@@ -242,21 +250,19 @@ const MA = (function () {
     });
   }
 
-  // One big tee travels down the page from screen to screen, turning toward your hand.
-  function travelTee(trigger) {
-    if (!hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
-    const box = el('div', { class: 'travel', 'aria-hidden': 'true' });
-    box.innerHTML = '<div class="travel-in">' + teeArt('#E2CFAE', false) + '</div>';
-    document.body.appendChild(box);
-    const inner = box.firstChild;
+  // The Mea's Aura tee floats in the hero: it sways with the pointer, drifts and turns as you scroll.
+  function travelTee(hero) {
+    if (!hero || !hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
+    const inner = el('div', { class: 'travel-in' }, [el('img', { src: '/images/tee-mockup.webp', alt: '', decoding: 'async' })]);
+    const box = el('div', { class: 'travel', 'aria-hidden': 'true' }, [inner]);
+    hero.appendChild(box);
     gsap.set(box, { autoAlpha: 0 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
-    tl.fromTo(box, { autoAlpha: 0, yPercent: -30, xPercent: 0 }, { autoAlpha: 0.55, yPercent: 40, xPercent: -35, duration: 1, ease: 'none' })
-      .to(box, { yPercent: 90, xPercent: 25, rotation: 8, duration: 1.4, ease: 'none' })
-      .to(box, { autoAlpha: 0, yPercent: 140, duration: 0.8, ease: 'none' });
-    gsap.to(inner, { rotationY: 360, ease: 'none', scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 1 } });
-    const ry = gsap.quickTo(box, '--lean', { duration: 0.6, ease: 'power3.out' });
-    window.addEventListener('pointermove', (e) => ry((e.clientX / innerWidth - 0.5) * 24), { passive: true });
+    onReady(() => gsap.fromTo(box, { autoAlpha: 0, yPercent: 14, rotation: 4 }, { autoAlpha: 1, yPercent: 0, rotation: 0, duration: 1.3, ease: 'power3.out', delay: 0.4 }));
+    gsap.fromTo(inner, { rotationY: -14 }, { rotationY: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 } });
+    gsap.to(box, { yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
+    const lean = gsap.quickTo(inner, 'rotationZ', { duration: 0.8, ease: 'power3.out' });
+    const tilt = gsap.quickTo(inner, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+    window.addEventListener('pointermove', (e) => { lean((e.clientX / innerWidth - 0.5) * 8); tilt((0.5 - e.clientY / innerHeight) * 6); }, { passive: true });
   }
 
   /* ---------- loader (first visit of a session) ---------- */
@@ -358,5 +364,5 @@ const MA = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  return { el, onReady, teeCard, teeArt, artNode, FALLBACK_FILL, splitIn, reveal, magnet, marquee, ring, scramble, decodeOnScroll, decodeOnHover, lattice, travelTee, scrollToHash, reduce, hasGsap };
+  return { el, onReady, teeCard, teeArt, artNode, FALLBACK_FILL, splitIn, reveal, magnet, marquee, ring, scramble, decodeOnScroll, decodeOnHover, lattice, travelTee, scrollToHash, lockScroll, reduce, hasGsap };
 })();

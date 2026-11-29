@@ -33,6 +33,7 @@ public/
   index.html, collection.html     the two public pages (/male and /female use collection.html)
   css/   base.css (colours and fonts in :root), site.css, lenis.css
   js/
+    cart.js        the cart drawer, cart badge and the mobile menu
     data.js        Supabase connection and every read/write (settings at the top)
     common.js      loader, page-shift transition, smooth scroll, effects
     home.js, collection.js
@@ -44,13 +45,20 @@ supabase/setup.sql  one-time database setup (tables, permissions, photo bucket, 
 
 To change the two circle photos, replace `public/images/male.jpg` and `public/images/female.jpg`.
 
+## The cart
+
+- Every tee card has size buttons and **Add to cart**. The cart icon in the header shows how many items are inside and opens a drawer where shoppers change quantities, remove items and see the total.
+- **Order on WhatsApp** sends the whole cart as one message (every tee, size, quantity and the total) to the number saved in Store settings. Without a number the button stays off.
+- The cart is saved in the shopper’s browser. Each time it opens, prices are re-checked against your live store: changed prices update, and sold-out or deleted tees are flagged and blocked from checkout.
+- The header is sticky, and on phones the links fold into a menu button.
+
 ## The motion
 
 - **Loader:** a tee outline draws itself, then the screen lifts away (first visit of a session only).
 - **Page shift:** click Male or Female and five panels sweep up, the next page loads behind them, then they clear.
 - **Cursor lattice:** a grid of squares in the hero lights up under your cursor and fades behind it.
 - **Decoding text:** small labels and nav links unscramble out of static as they appear.
-- **Travelling tee:** on wide screens one large tee drifts down the page as you scroll and turns toward your cursor.
+- **Hero tee:** on wide screens your Mea’s Aura tee photo floats beside the headline, sways with your cursor and turns as you scroll. The file is `public/images/tee-mockup.webp` (replace it to change the photo).
 - Also: swinging tees on the line, a headline that rises letter by letter, a marquee that speeds up as you scroll, magnetic buttons, smooth scrolling. Everything switches off for people who ask their device for reduced motion.
 
 ## Libraries

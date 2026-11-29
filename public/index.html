@@ -24,14 +24,21 @@
   </div>
 </div>
 <div class="tx" aria-hidden="true"><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><div class="tx-col"></div><p class="tx-label"></p></div>
-<header class="top">
+<header class="top" id="top">
   <div class="wrap top-row">
     <a href="/" data-shift="Mea’s Aura" class="brand" aria-label="Mea’s Aura home"><span class="brand-mark"></span><span>Mea’s Aura</span></a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="/male" data-shift="Male tees" data-hover-decode>Male</a>
       <a href="/female" data-shift="Female tees" data-hover-decode>Female</a>
       <a href="/#arrivals" data-shift="Mea’s Aura" data-hover-decode>New arrivals</a>
     </nav>
+    <div class="top-actions">
+      <button class="cart-btn" type="button" aria-label="Open cart, empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" aria-hidden="true" hidden>0</span>
+      </button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <main>
@@ -95,6 +102,7 @@
 <script src="/js/vendor/supabase.js"></script>
 <script src="/js/data.js"></script>
 <script src="/js/common.js"></script>
+<script src="/js/cart.js"></script>
 <script src="/js/home.js"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
  * (anyone can read; only the admin email listed there can add, edit or delete).
  */
 const MA_CONFIG = {
-  url: 'https://ucjpigfzubgwwfamlmzx.supabase.co', //          <-- EDIT: Project Settings -> API -> Project URL, like https://abcd1234.supabase.co
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjanBpZ2Z6dWJnd3dmYW1sbXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzU3NjYsImV4cCI6MjExMTQ1MTc2Nn0.VNDEcKEFMsifAe2TcLFmZzCz3ZewA92_WlPQHkpjzZw', //          <-- EDIT: Project Settings -> API -> anon public key (or the publishable key)
+  url: 'YOUR_SUPABASE_URL', //          <-- EDIT: Project Settings -> API -> Project URL, like https://abcd1234.supabase.co
+  anonKey: 'YOUR_ANON_KEY', //          <-- EDIT: Project Settings -> API -> anon public key (or the publishable key)
   bucket: 'tee-photos', //              created by setup.sql
 };
 
