@@ -43,7 +43,7 @@
   }
 
   async function reload() {
-    const s = await MAD.getStore();
+    const s = await MAD.getStore({ fresh: true });
     st.tees = s.tees; st.settings = s.settings;
     render();
   }
@@ -100,6 +100,7 @@
   function render() {
     renderForm(); renderRows();
     $('s-cur').value = st.settings.currency; $('s-wa').value = st.settings.whatsapp;
+    ['email', 'phone', 'instagram', 'tiktok', 'facebook', 'twitter', 'address', 'hours'].forEach((k) => { $('c-' + k).value = st.settings[k] || ''; });
   }
 
   function resetForm() {
@@ -166,12 +167,32 @@
     });
   }
 
+  /* contact details: check each box before saving, in plain words */
+  const CONTACT_KEYS = ['email', 'phone', 'instagram', 'tiktok', 'facebook', 'twitter', 'address', 'hours'];
+  function contactProblem(v) {
+    if (v.email && !MAD.emailOk(v.email)) return 'That email address does not look right.';
+    if (v.phone && !MAD.phoneOk(v.phone)) return 'That phone number does not look right. Use digits, spaces and an optional + at the start.';
+    for (const k of ['instagram', 'tiktok', 'facebook', 'twitter']) if (v[k] && !MAD.socialUrl(k, v[k])) return MAD.SOCIAL[k].label + ': use your handle (like meas_aura) or a full https:// link.';
+    return '';
+  }
+  function wireContact() {
+    $('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const m = $('contact-msg'), v = {};
+      CONTACT_KEYS.forEach((k) => { v[k] = $('c-' + k).value.trim(); });
+      const bad = contactProblem(v);
+      if (bad) { m.textContent = bad; m.className = 'msg'; return; }
+      try { await MAD.saveSettings(v); await reload(); m.textContent = 'Contact details saved. They are live now.'; m.className = 'msg ok'; }
+      catch (err) { if (MAD.isAuth(err)) return fail(err); m.textContent = MAD.explain(err); m.className = 'msg'; }
+    });
+  }
+
   /* ---------- start: only the admin account gets past this ---------- */
   (async function () {
     const user = await MAD.getSession();
     if (!user) { location.replace('/admin/login.html'); return; }
     $('wait').hidden = true; $('app').hidden = false;
-    wire();
+    wire(); wireContact();
     try { await reload(); } catch (err) { say(MAD.explain(err), false); render(); }
   })();
 })();

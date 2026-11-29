@@ -101,7 +101,7 @@
     if (!st.items.length) return;
     const ticket = ++syncing;
     try {
-      const store = await MAD.getStore();
+      const store = await MAD.getStore({ fresh: true });
       if (ticket !== syncing) return;
       const byId = new Map(store.tees.map((t) => [t.id, t]));
       st.currency = store.settings.currency; st.whatsapp = store.settings.whatsapp;

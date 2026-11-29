@@ -12,7 +12,7 @@ const MA_CONFIG = {
 
 /* Shown instead of real data until the two values above are filled in, so you can preview the design. */
 const MA_DEMO = {
-  settings: { currency: '₦', whatsapp: '' },
+  settings: { currency: '₦', whatsapp: '', email: '', phone: '', instagram: '', tiktok: '', facebook: '', twitter: '', address: '', hours: '' },
   tees: [
     { id: 'demo-m', name: 'Signature Logo Tee', price: 15000, gender: 'male', sizes: ['S', 'M', 'L', 'XL', 'XXL'], note: 'Heavyweight white cotton', image: '/images/male.jpg', soldOut: false, sample: true, createdAt: new Date().toISOString() },
     { id: 'demo-f', name: 'Signature Logo Tee', price: 15000, gender: 'female', sizes: ['XS', 'S', 'M', 'L', 'XL'], note: 'Soft white cotton, relaxed fit', image: '/images/female.jpg', soldOut: false, sample: true, createdAt: new Date().toISOString() },
@@ -45,6 +45,7 @@ const MAD = (function () {
     if (isAuth(err)) return 'Your session ended. Sign in again.';
     if (code === '42501' || /row-level security|permission denied/i.test(msg)) return 'Supabase refused that. Run supabase/setup.sql (with your email in it) and sign in with that same email.';
     if (code === 'PGRST205' || code === '42P01' || /could not find the table|does not exist/i.test(msg)) return 'The database tables are missing. Run supabase/setup.sql in the Supabase SQL editor.';
+    if (code === '42703' || /column .* does not exist|could not find the '.*' column/i.test(msg)) return 'The database needs the contact update. Run supabase/add-contact.sql in the Supabase SQL editor.';
     if (/bucket not found/i.test(msg)) return 'The photo bucket is missing. Run supabase/setup.sql in the Supabase SQL editor.';
     if (/exceeded the maximum allowed size|payload too large/i.test(msg) || err.status === 413) return 'That photo is too large. Try a smaller one.';
     if (/mime type|not supported/i.test(msg)) return 'That photo type is not allowed. Use a JPG, PNG or WebP.';
@@ -80,16 +81,65 @@ const MAD = (function () {
     return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
   }
 
+  /* ---------- contact details ---------- */
+  const SOCIAL = {
+    instagram: { label: 'Instagram', base: 'https://instagram.com/', at: true },
+    tiktok: { label: 'TikTok', base: 'https://www.tiktok.com/@', at: true },
+    facebook: { label: 'Facebook', base: 'https://facebook.com/', at: false },
+    twitter: { label: 'X', base: 'https://x.com/', at: true },
+  };
+  // Accepts a handle (@name or name) or a full https link. Returns a safe https URL or ''.
+  function socialUrl(kind, v) {
+    v = String(v || '').trim();
+    if (!v || !SOCIAL[kind]) return '';
+    if (/^https?:\/\//i.test(v)) { try { const u = new URL(v.replace(/^http:/i, 'https:')); return u.protocol === 'https:' ? u.href : ''; } catch (e) { return ''; } }
+    const h = v.replace(/^@/, '');
+    return /^[A-Za-z0-9._-]{1,60}$/.test(h) ? SOCIAL[kind].base + h : '';
+  }
+  function socialText(kind, v) {
+    v = String(v || '').trim();
+    if (/^https?:\/\//i.test(v)) { try { const u = new URL(v); return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/$/, ''); } catch (e) { return v; } }
+    return (SOCIAL[kind].at ? '@' : '') + v.replace(/^@/, '');
+  }
+  const emailOk = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v);
+  const phoneOk = (v) => /^[+()\d][\d\s().+-]{4,28}$/.test(v) && v.replace(/\D/g, '').length >= 6;
+  // Everything the Contact us section and the footer need, as [{kind,label,text,href}].
+  function contactLinks(s) {
+    s = s || {};
+    const out = [];
+    const wa = String(s.whatsapp || '').replace(/\D/g, '');
+    if (wa) out.push({ kind: 'whatsapp', label: 'WhatsApp', text: '+' + wa, href: 'https://wa.me/' + wa });
+    if (s.email && emailOk(s.email)) out.push({ kind: 'email', label: 'Email', text: s.email, href: 'mailto:' + s.email });
+    if (s.phone && phoneOk(s.phone)) out.push({ kind: 'phone', label: 'Phone', text: s.phone, href: 'tel:' + (s.phone.trim().charAt(0) === '+' ? '+' : '') + s.phone.replace(/\D/g, '') });
+    Object.keys(SOCIAL).forEach((k) => { const u = socialUrl(k, s[k]); if (u) out.push({ kind: k, label: SOCIAL[k].label, text: socialText(k, s[k]), href: u }); });
+    return out;
+  }
+
   /* ---------- public reads (anyone) ---------- */
-  async function getStore() {
+  let storeCache = null, storeAt = 0;
+  async function getStore(opts) {
     if (!configured) return { settings: MA_DEMO.settings, tees: MA_DEMO.tees, demo: true };
-    const [tees, cfg] = await Promise.all([
-      sb.from('tees').select('*').order('created_at', { ascending: false }).limit(100),
-      sb.from('settings').select('currency,whatsapp').eq('id', 1).maybeSingle(),
-    ]);
-    const rows = check(tees) || [];
-    const s = check(cfg);
-    return { tees: rows.map(toTee), settings: { currency: (s && s.currency) || '₦', whatsapp: (s && s.whatsapp) || '' } };
+    if (!(opts && opts.fresh) && storeCache && Date.now() - storeAt < 8000) return storeCache; // pages share one fetch
+    const p = (async () => {
+      const [tees, cfg] = await Promise.all([
+        sb.from('tees').select('*').order('created_at', { ascending: false }).limit(100),
+        sb.from('settings').select('*').eq('id', 1).maybeSingle(),
+      ]);
+      const rows = check(tees) || [];
+      const s = check(cfg) || {};
+      return {
+        tees: rows.map(toTee),
+        settings: {
+          currency: s.currency || '₦', whatsapp: s.whatsapp || '',
+          email: s.contact_email || '', phone: s.contact_phone || '',
+          instagram: s.instagram || '', tiktok: s.tiktok || '', facebook: s.facebook || '', twitter: s.twitter || '',
+          address: s.address || '', hours: s.hours || '',
+        },
+      };
+    })();
+    storeCache = p; storeAt = Date.now();
+    p.catch(() => { if (storeCache === p) storeCache = null; });
+    return p;
   }
 
   /* ---------- admin ---------- */
@@ -152,6 +202,7 @@ const MAD = (function () {
       if (newFile) await dropPhoto(newFile); // do not leave an orphan photo behind
       throw e;
     }
+    storeCache = null;
     if (old && old.image && old.image !== image) await dropPhoto(old.image);
   }
   async function setSoldOut(id, soldOut) {
@@ -165,14 +216,23 @@ const MAD = (function () {
     if (!res.data || !res.data.length) { const e = new Error('row-level security: nothing was deleted'); e.code = '42501'; throw e; }
     await dropPhoto(tee.image);
   }
+  const SETTING_COLUMNS = { currency: ['currency', 4], whatsapp: ['whatsapp', 20], email: ['contact_email', 120], phone: ['contact_phone', 30], instagram: ['instagram', 120], tiktok: ['tiktok', 120], facebook: ['facebook', 120], twitter: ['twitter', 120], address: ['address', 160], hours: ['hours', 120] };
+  /* s: any of currency, whatsapp, email, phone, instagram, tiktok, facebook, twitter, address, hours. Only the keys you pass are changed. */
   async function saveSettings(s) {
-    const res = await sb.from('settings').update({
-      currency: String(s.currency || '₦').slice(0, 4),
-      whatsapp: String(s.whatsapp || '').replace(/\D/g, '').slice(0, 20),
-    }).eq('id', 1).select('id');
+    const row = {};
+    Object.keys(SETTING_COLUMNS).forEach((k) => {
+      if (!(k in s)) return;
+      let v = String(s[k] == null ? '' : s[k]).trim();
+      if (k === 'whatsapp') v = v.replace(/\D/g, '');
+      if (k === 'currency' && !v) v = '₦';
+      if (SOCIAL[k]) v = /^https?:\/\//i.test(v) ? v.replace(/^http:/i, 'https:') : v.replace(/^@/, '');
+      row[SETTING_COLUMNS[k][0]] = v.slice(0, SETTING_COLUMNS[k][1]);
+    });
+    const res = await sb.from('settings').update(row).eq('id', 1).select('id');
     if (res.error) throw res.error;
+    storeCache = null;
     if (!res.data || !res.data.length) { const e = new Error('row-level security: nothing was saved'); e.code = '42501'; throw e; }
   }
 
-  return { configured, SIZES, GENDER_LABEL, TEE_PATH, explain, isAuth, fileUrl, money, isNew, waLink, getStore, getSession, signIn, signOut, saveTee, setSoldOut, deleteTee, saveSettings };
+  return { configured, SIZES, GENDER_LABEL, TEE_PATH, explain, isAuth, SOCIAL, socialUrl, emailOk, phoneOk, contactLinks, fileUrl, money, isNew, waLink, getStore, getSession, signIn, signOut, saveTee, setSoldOut, deleteTee, saveSettings };
 })();

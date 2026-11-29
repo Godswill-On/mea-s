@@ -250,32 +250,19 @@ const MA = (function () {
     });
   }
 
-  // The Mea's Aura tee sits in the hero beside the headline. It sways with your pointer and fades
-  // through the shop's colours by itself. The colour is a mask over the white photo, multiplied,
-  // so the fabric folds and the logo keep their shading. (It does not move when you scroll.)
-  const TEE_COLOURS = ['#ffffff', '#E6D3B1', '#C9A878', '#B08A57', '#8F6F4E', '#D9C3A0'];
-  function travelTee(hero) {
-    if (!hero || !hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
-    const dye = el('div', { class: 'travel-dye' });
-    const inner = el('div', { class: 'travel-in' }, [el('img', { src: '/images/tee-mockup.webp', alt: '', decoding: 'async' }), dye]);
-    const box = el('div', { class: 'travel', 'aria-hidden': 'true' }, [inner]);
-    hero.appendChild(box);
+  // One big tee travels down the page from screen to screen, turning toward your hand.
+  function travelTee(trigger) {
+    if (!hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
+    const box = el('div', { class: 'travel', 'aria-hidden': 'true' });
+    box.innerHTML = '<div class="travel-in">' + teeArt('#E2CFAE', false) + '</div>'; // our own markup, no user data
+    document.body.appendChild(box);
+    const inner = box.firstChild;
     gsap.set(box, { autoAlpha: 0 });
-    onReady(() => gsap.fromTo(box, { autoAlpha: 0, yPercent: 14, rotation: 4 }, { autoAlpha: 1, yPercent: 0, rotation: 0, duration: 1.3, ease: 'power3.out', delay: 0.4 }));
-    const lean = gsap.quickTo(inner, 'rotationZ', { duration: 0.8, ease: 'power3.out' });
-    const tilt = gsap.quickTo(inner, 'rotationX', { duration: 0.8, ease: 'power3.out' });
-    const turn = gsap.quickTo(inner, 'rotationY', { duration: 0.8, ease: 'power3.out' });
-    window.addEventListener('pointermove', (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      lean(x * 8); tilt(-y * 6); turn(x * 16);
-    }, { passive: true });
-    let i = 0;
-    gsap.set(dye, { backgroundColor: TEE_COLOURS[0] });
-    gsap.delayedCall(2.2, function next() {
-      i = (i + 1) % TEE_COLOURS.length;
-      gsap.to(dye, { backgroundColor: TEE_COLOURS[i], duration: 1.4, ease: 'sine.inOut' });
-      gsap.delayedCall(3.4, next);
-    });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
+    tl.fromTo(box, { autoAlpha: 0, yPercent: -30, xPercent: 0 }, { autoAlpha: 0.95, yPercent: 40, xPercent: -35, duration: 1, ease: 'none' })
+      .to(box, { yPercent: 90, xPercent: 25, rotation: 8, duration: 1.4, ease: 'none' })
+      .to(box, { autoAlpha: 0, yPercent: 140, duration: 0.8, ease: 'none' });
+    gsap.to(inner, { rotationY: 360, ease: 'none', scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 1 } });
   }
 
   /* ---------- loader (first visit of a session) ---------- */

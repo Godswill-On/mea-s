@@ -31,6 +31,7 @@
       <a href="/male" data-shift="Male tees" data-hover-decode>Male</a>
       <a href="/female" data-shift="Female tees" data-hover-decode>Female</a>
       <a href="/#arrivals" data-shift="Mea’s Aura" data-hover-decode>New arrivals</a>
+      <a href="/#contact" data-shift="Mea’s Aura" data-hover-decode>Contact</a>
     </nav>
     <div class="top-actions">
       <button class="cart-btn" type="button" aria-label="Open cart, empty">
@@ -92,8 +93,28 @@
       <div class="strip" id="strip"><p class="status">Loading the latest tees…</p></div>
     </div>
   </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow" data-scramble>Contact us</p>
+        <h2>Let’s talk</h2>
+        <p class="contact-lede">Questions about sizing, an order or delivery? Reach us whichever way suits you.</p>
+        <ul class="contact-list" id="contact-list"><li class="status">Loading…</li></ul>
+        <p class="contact-meta" id="contact-meta" hidden></p>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate hidden>
+        <h3>Send us a message</h3>
+        <div class="field"><label for="cf-name">Your name</label><input id="cf-name" class="in" maxlength="60" autocomplete="name" placeholder="Optional"></div>
+        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" class="in" rows="4" maxlength="500" placeholder="How can we help?" required></textarea></div>
+        <p class="msg" id="cf-msg-status" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit" id="cf-send">Send message</button>
+        <p class="cart-note" id="cf-note"></p>
+      </form>
+    </div>
+  </section>
 </main>
-<footer class="foot"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Mea’s Aura</span><span>Wear your aura.</span></div></footer>
+<footer class="foot"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Mea’s Aura</span><ul class="foot-links" id="foot-links" aria-label="Contact and social links"></ul><span>Wear your aura.</span></div></footer>
 <noscript><p class="wrap status">Mea’s Aura needs JavaScript to show the shop.</p></noscript>
 <script src="/js/vendor/gsap.min.js"></script>
 <script src="/js/vendor/ScrollTrigger.min.js"></script>
@@ -103,6 +124,7 @@
 <script src="/js/data.js"></script>
 <script src="/js/common.js"></script>
 <script src="/js/cart.js"></script>
+<script src="/js/contact.js"></script>
 <script src="/js/home.js"></script>
 </body>
 </html>

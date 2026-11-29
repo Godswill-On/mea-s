@@ -21,7 +21,16 @@ create table if not exists public.tees (
 create table if not exists public.settings (
   id       int primary key check (id = 1),
   currency text not null default '₦' check (char_length(currency) <= 4),
-  whatsapp text not null default '' check (whatsapp ~ '^[0-9]{0,20}$')
+  whatsapp text not null default '' check (whatsapp ~ '^[0-9]{0,20}$'),
+  -- contact details shown on the Contact us section and in the footer
+  contact_email text not null default '' check (char_length(contact_email) <= 120),
+  contact_phone text not null default '' check (char_length(contact_phone) <= 30),
+  instagram     text not null default '' check (char_length(instagram) <= 120),
+  tiktok        text not null default '' check (char_length(tiktok) <= 120),
+  facebook      text not null default '' check (char_length(facebook) <= 120),
+  twitter       text not null default '' check (char_length(twitter) <= 120),
+  address       text not null default '' check (char_length(address) <= 160),
+  hours         text not null default '' check (char_length(hours) <= 120)
 );
 insert into public.settings (id) values (1) on conflict (id) do nothing;
 

@@ -24,6 +24,7 @@ Until step 4 is done the site shows two sample tees so you can preview the desig
 - Sign in with the admin email and password. Any other account is turned away, and the database itself refuses writes from anyone but that email.
 - Add a tee: photo, who it is for (Male, Female or Both), name, price, sizes, an optional note. Edit it, mark it sold out, delete it.
 - **Store settings:** your currency symbol and WhatsApp number (country code first, digits only, for example `2348012345678`). With a number set, every tee shows an "Order on WhatsApp" button with the tee, size and price filled in.
+- **Contact us:** a second panel holds your email, phone, Instagram, TikTok, Facebook, X, address and opening hours. Socials accept `@handle`, a bare handle or a full `https://` link; anything else is refused. Whatever you fill in appears in the Contact section of the home page and as links in the footer of every page. Empty fields are simply hidden. Saved changes are live straight away.
 - Delete the two sample tees once you have your own.
 
 ## Where things live
@@ -52,13 +53,18 @@ To change the two circle photos, replace `public/images/male.jpg` and `public/im
 - The cart is saved in the shopper’s browser. Each time it opens, prices are re-checked against your live store: changed prices update, and sold-out or deleted tees are flagged and blocked from checkout.
 - The header is sticky, and on phones the links fold into a menu button.
 
+## Contact us
+
+- The home page has a **Contact** section (also in the nav and footer) with your details and a message form. The form has no server: it opens WhatsApp with the message ready to send, or your email app if no WhatsApp number is saved.
+- **Already ran `setup.sql` before this update?** Open Supabase **SQL Editor**, paste `supabase/add-contact.sql` and press **Run** once. New projects only need `setup.sql`. Until you do, saving contact details in the admin will tell you to run it.
+
 ## The motion
 
 - **Loader:** a tee outline draws itself, then the screen lifts away (first visit of a session only).
 - **Page shift:** click Male or Female and five panels sweep up, the next page loads behind them, then they clear.
 - **Cursor lattice:** a grid of squares in the hero lights up under your cursor and fades behind it.
 - **Decoding text:** small labels and nav links unscramble out of static as they appear.
-- **Hero tee (desktop):** your Mea’s Aura tee photo sits beside the headline, sways with your cursor and changes colour by itself (sand, tan, caramel, mocha and back to white). The colours are the `TEE_COLOURS` list in `public/js/common.js`. The photo is `public/images/tee-mockup.webp`; replace it with another white-tee photo with a transparent background to change it.
+- **Travelling tee (desktop):** one large tee drifts down the page as you scroll and turns toward your cursor.
 - Also: swinging tees on the line, a headline that rises letter by letter, a marquee that speeds up as you scroll, magnetic buttons, smooth scrolling. Everything switches off for people who ask their device for reduced motion.
 
 ## Libraries
