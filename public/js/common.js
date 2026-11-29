@@ -250,40 +250,25 @@ const MA = (function () {
     });
   }
 
-  // The Mea's Aura tee travels down the page as you scroll, leans with scroll speed and your pointer,
-  // and fades through the shop's colours by itself. The colour is a mask over the white photo,
-  // multiplied, so the fabric folds and the logo keep their shading.
+  // The Mea's Aura tee sits in the hero beside the headline. It sways with your pointer and fades
+  // through the shop's colours by itself. The colour is a mask over the white photo, multiplied,
+  // so the fabric folds and the logo keep their shading. (It does not move when you scroll.)
   const TEE_COLOURS = ['#ffffff', '#E6D3B1', '#C9A878', '#B08A57', '#8F6F4E', '#D9C3A0'];
-  function travelTee(trigger) {
-    if (!trigger || !hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
+  function travelTee(hero) {
+    if (!hero || !hasGsap || reduce || !matchMedia('(min-width: 900px)').matches) return;
     const dye = el('div', { class: 'travel-dye' });
     const inner = el('div', { class: 'travel-in' }, [el('img', { src: '/images/tee-mockup.webp', alt: '', decoding: 'async' }), dye]);
     const box = el('div', { class: 'travel', 'aria-hidden': 'true' }, [inner]);
-    document.body.appendChild(box);
+    hero.appendChild(box);
     gsap.set(box, { autoAlpha: 0 });
-    onReady(() => gsap.fromTo(box, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.3, ease: 'power3.out', delay: 0.4, onComplete: path }));
-
-    // 1. path down the page (scrubbed to scroll, both directions)
-    function path() {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 0.9 } });
-      tl.to(box, { x: '-6vw', y: '12vh', duration: 1, ease: 'none' })
-        .to(box, { x: '9vw', y: '42vh', scale: 0.55, autoAlpha: 0.9, duration: 1.3, ease: 'none' })   // slides to the right edge, clear of the circles
-        .to(box, { x: '9vw', y: '78vh', scale: 0.5, autoAlpha: 0.6, duration: 1.3, ease: 'none' })
-        .to(box, { x: '9vw', y: '112vh', autoAlpha: 0, duration: 1, ease: 'none' });
-    }
-    // 2. it turns as you scroll
-    gsap.fromTo(inner, { rotationY: -24 }, { rotationY: 24, ease: 'none', scrollTrigger: { trigger: trigger, start: 'top top', end: 'bottom bottom', scrub: 1 } });
-    // 3. it leans with scroll speed and your pointer
-    const lean = gsap.quickTo(inner, 'rotationZ', { duration: 0.6, ease: 'power3.out' });
+    onReady(() => gsap.fromTo(box, { autoAlpha: 0, yPercent: 14, rotation: 4 }, { autoAlpha: 1, yPercent: 0, rotation: 0, duration: 1.3, ease: 'power3.out', delay: 0.4 }));
+    const lean = gsap.quickTo(inner, 'rotationZ', { duration: 0.8, ease: 'power3.out' });
     const tilt = gsap.quickTo(inner, 'rotationX', { duration: 0.8, ease: 'power3.out' });
-    let px = 0, last = scrollY, vel = 0;
-    window.addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth - 0.5) * 8; tilt((0.5 - e.clientY / innerHeight) * 6); }, { passive: true });
-    gsap.ticker.add(() => {
-      const d = scrollY - last; last = scrollY;
-      vel += (gsap.utils.clamp(-16, 16, d * 0.6) - vel) * 0.2;
-      lean(px + vel);
-    });
-    // 4. colours change by themselves
+    const turn = gsap.quickTo(inner, 'rotationY', { duration: 0.8, ease: 'power3.out' });
+    window.addEventListener('pointermove', (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      lean(x * 8); tilt(-y * 6); turn(x * 16);
+    }, { passive: true });
     let i = 0;
     gsap.set(dye, { backgroundColor: TEE_COLOURS[0] });
     gsap.delayedCall(2.2, function next() {

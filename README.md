@@ -58,7 +58,7 @@ To change the two circle photos, replace `public/images/male.jpg` and `public/im
 - **Page shift:** click Male or Female and five panels sweep up, the next page loads behind them, then they clear.
 - **Cursor lattice:** a grid of squares in the hero lights up under your cursor and fades behind it.
 - **Decoding text:** small labels and nav links unscramble out of static as they appear.
-- **Travelling tee (desktop):** your Mea’s Aura tee photo floats beside the headline, then follows you down the page as you scroll, in both directions. It turns as you scroll, leans with your scroll speed and cursor, and changes colour by itself (sand, tan, caramel, mocha and back to white). The colours are the `TEE_COLOURS` list in `public/js/common.js`. The photo is `public/images/tee-mockup.webp`; replace it with another white-tee photo with a transparent background to change it.
+- **Hero tee (desktop):** your Mea’s Aura tee photo sits beside the headline, sways with your cursor and changes colour by itself (sand, tan, caramel, mocha and back to white). The colours are the `TEE_COLOURS` list in `public/js/common.js`. The photo is `public/images/tee-mockup.webp`; replace it with another white-tee photo with a transparent background to change it.
 - Also: swinging tees on the line, a headline that rises letter by letter, a marquee that speeds up as you scroll, magnetic buttons, smooth scrolling. Everything switches off for people who ask their device for reduced motion.
 
 ## Libraries

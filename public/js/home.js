@@ -19,7 +19,7 @@
   MA.decodeOnScroll(document.querySelectorAll('[data-scramble]'));
   MA.decodeOnHover(document.querySelectorAll('[data-hover-decode]'));
   MA.reveal(document.querySelectorAll('.circle'), { distance: 70, duration: 0.9, stagger: 0.15, scale: 0.94, start: '88%' });
-  MA.travelTee($('main'));
+  MA.travelTee($('#hero'));
 
   const copy = Array.prototype.slice.call(document.querySelectorAll('.hero-copy > *:not(.hero-title-wrap)'));
   const hangs = Array.prototype.slice.call(document.querySelectorAll('.hang'));
